@@ -1,0 +1,21 @@
+Windows 產生 APK（Galaxy S24 Ultra / Android 15）
+
+1. 在 Windows 安裝 Android Studio：https://developer.android.com/studio
+2. 第一次啟動 Android Studio，完成初始設定。
+3. 開啟 Tools > SDK Manager：
+   - SDK Platforms：勾選 Android 15 / API 35
+   - SDK Tools：勾選 Android SDK Build-Tools、Android SDK Platform-Tools
+   按 Apply 安裝。
+4. 將本專案資料夾解壓縮到一般資料夾，例如 C:\HoshiyomiAndroid。
+5. 在檔案總管開啟該資料夾，右鍵「在終端機中開啟」，執行：
+   powershell -ExecutionPolicy Bypass -File .\build-apk.ps1
+   首次執行會下載 Gradle 8.9，請保持網路連線。
+6. 成功後會在專案根目錄產生 Hoshiyomi-debug.apk。
+
+安裝到 Samsung：
+- 用 USB、Quick Share 或雲端硬碟把 APK 傳到手機。
+- 在手機開啟 APK，若系統詢問，允許該來源安裝未知應用程式。
+- 安裝後開啟 APP，登入官方會員，再進入 Digital Stamp。
+- Android 設定 > 應用程式 > 星詠み > 權限 > 位置，選「僅在使用應用程式時允許」並開啟「使用精確位置」。
+
+注意：此為 debug 測試版，尚未簽署成正式發行版。首次執行需要網路下載 Gradle 與 Android 依賴。Digital Stamp 最終能否運作仍須在官方允許的實際活動地點測試；不要用假 GPS 或修改位置繞過官方規則。
